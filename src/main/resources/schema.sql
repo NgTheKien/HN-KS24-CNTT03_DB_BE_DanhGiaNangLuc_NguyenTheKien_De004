@@ -29,7 +29,9 @@ CREATE TABLE showtimes (
                            price           BIGINT    NOT NULL,
                            available_seats INT       NOT NULL,
                            CONSTRAINT fk_showtimes_movie FOREIGN KEY (movie_id) REFERENCES movies (id),
-                           CONSTRAINT fk_showtimes_room  FOREIGN KEY (room_id)  REFERENCES rooms (id)
+                           CONSTRAINT fk_showtimes_room  FOREIGN KEY (room_id)  REFERENCES rooms (id),
+                           -- Mục 4.3.4b: DB tự chặn số ghế âm, kể cả khi code có lỗi
+                           CONSTRAINT ck_showtimes_available_seats CHECK (available_seats >= 0)
 );
 
 CREATE TABLE customers (
